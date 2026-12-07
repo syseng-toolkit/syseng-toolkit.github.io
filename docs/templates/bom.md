@@ -92,7 +92,7 @@ Status is worked out from the quantities, against **Total Need** (Qty per Build 
 
 ## Google Sheets and Excel
 
-Everything calculates in both, including the charts and the Delivery Timeline. Two extras are Google Sheets only: warning-only protection on the README and READ ONLY tabs, and the bright pink warning when a formula is typed over.
+The template is usable in both apps, including the charts and the Delivery Timeline. Two extra features work in Google Sheets only: pop-up warnings on any edits to the README and READ ONLY tabs, and a bright pink warning when any formula in a gray cell is overwritten.
 
 ---
 

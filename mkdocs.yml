@@ -10,7 +10,6 @@ exclude_docs: |
   !/templates/
   # Not public yet. To publish one, delete its line here and add it back under Templates in nav.
   /templates/task-tracker.md
-  /templates/bom.md
 
 copyright: © 2026 Stephen Mock and Seena Vafaee · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>
 
@@ -67,6 +66,7 @@ nav:
       - templates/index.md
       - Document List: templates/document-list.md
       - Requirements: templates/requirements.md
+      - Bill of Materials: templates/bom.md
   - About:
       - Contributors: contributors.md
       - License: license.md

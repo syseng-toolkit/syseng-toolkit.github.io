@@ -53,7 +53,11 @@ templates:
 
   - name: Bill of Materials
     process: Design definition; Implementation
-    status: soon
+    key: bom
+    # RELEASE STEP: replace with the ID of the locked copy "D-003: Bill of Materials (1.0.0)" in SYS ENG TOOLKIT/Templates.
+    sheet: RELEASED_SHEET_ID_GOES_HERE
+    status: released
+    version: 1.0.0
     where: left:Design definition
     stage: "The parts: cost, what's left to buy, deliveries"
     about: Parts, cost, what's left to buy, and deliveries.

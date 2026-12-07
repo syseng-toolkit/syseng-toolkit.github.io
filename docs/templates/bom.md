@@ -2,10 +2,13 @@
 
 Every part in the build, what it costs, what's left to buy, and when it arrives. You fill in the white columns; the gray ones calculate themselves.
 
-**Version 1.0.0**
+Version 1.0.0 · released 2026-12-06 · [release notes](#release-notes)
 
-<!-- The release step fills in these two links. -->
-[Make a copy (Google Sheets)](https://docs.google.com/spreadsheets/d/RELEASE_SHEET_ID/copy){ .md-button .md-button--primary target=_blank rel=noopener } [Download .xlsx](https://github.com/syseng-toolkit/syseng-toolkit.github.io/releases/tag/bom-v1.0.0){ .md-button }
+<!-- template-buttons:bom -->
+
+<!-- template-preview:bom -->
+
+This is the released copy, live: scroll it, and click the tabs along the bottom. It's read-only; use **Make a copy** to get your own. The example rows' dates follow today, so they always show what each feature looks like.
 
 ## Tabs
 
@@ -36,6 +39,7 @@ Status is worked out from the quantities, against **Total Need** (Qty / Build + 
 | Ordered | Enough is ordered. |
 | Partial | Some has arrived. |
 | Received | Qty Received covers Total Need. |
+| Set qty | No Qty / Build entered yet. |
 | Obsolete | The Obsolete box is ticked. The row keeps its part number and stays in Spent, but drops out of Build Cost and the Shopping List. |
 
 **Next Step** says in plain English what to do: how many more to buy, from which supplier and for how much, the order-by date, which inputs are missing, and "past due, chase <supplier>" once an expected delivery is late. It turns red when something is late.
@@ -45,7 +49,7 @@ Status is worked out from the quantities, against **Total Need** (Qty / Build + 
 - **Ordering:** enter Packs Ordered and Order Date. Status flips to Ordered when the packs cover Total Need.
 - **Receiving:** enter Qty Received and Date Received (the latest arrival, for partial deliveries).
 - **Planning:** enter Need By (when you need it in hand). Order By = Need By minus Lead Time, and goes red if it has passed while the part still needs ordering.
-- **Delivery Timeline:** set the yellow cells at the top: Start (`=TODAY()-14` keeps it rolling), Days per column (1 = daily, 7 = weekly) and Subsystem. ◆ estimated arrival, ✓ received, ⚑ need by. Bars are red when late or landing after Need By.
+- **Delivery Timeline:** set the yellow cells at the top: Start (`=TODAY()-14` keeps it rolling), Days per column (1 = daily, 7 = weekly) and Subsystem. ◆ estimated arrival, ✓ received, ⚑ need by. Bars: blue ordered, yellow partly received, gray received, red late or landing after Need By, light orange not ordered yet (shown as if ordered today); the legend at the top uses the same colors.
 
 ## Columns
 
@@ -69,9 +73,9 @@ Status is worked out from the quantities, against **Total Need** (Qty / Build + 
 | Qty Received | Typed | Pieces actually in hand. |
 | Date Received | Typed | When they arrived. Yellow if Qty Received is filled without it. |
 | Bought By | Typed (dropdown) | Who placed the order. |
-| Obsolete | Checkbox | Tick instead of deleting the row. |
+| Obsolete | Checkbox | Tick instead of deleting the row. The row is struck through. |
 | Notes | Typed | Alternates, why this part, the requirement it serves. |
-| Status (auto) | Auto | Need to order / Ordered / Partial / Received / Obsolete. |
+| Status (auto) | Auto | Need to order / Ordered / Partial / Received / Obsolete / Set qty. |
 | Next Step (auto) | Auto | What to do next, in plain English. |
 | Unit Cost (auto) | Auto | Pack Price ÷ Pack Size. |
 | Build Cost (auto) | Auto | Qty / Build × Unit Cost. |
@@ -84,10 +88,13 @@ Status is worked out from the quantities, against **Total Need** (Qty / Build + 
 
 ## Google Sheets and Excel
 
-Everything calculates in both, including the charts and the Delivery Timeline. Google Sheets only: warning-only protection on the README and READ ONLY tabs, and the pink warning when a formula is typed over.
+Everything calculates in both, including the charts and the Delivery Timeline. Two extras are Google Sheets only: warning-only protection on the README and READ ONLY tabs, and the bright pink warning when a formula is typed over.
+
+---
 
 ## Release notes
+???+ note "1.0.0 · 2026-12-06"
 
-### 1.0.0
+    First release. Parts list (PN-####) with pack math, ordering and delivery tracking, and an automatic Status and Next Step. Dashboard, Delivery Timeline and Shopping List (READ ONLY). Document Release tab for the project's own releases.
 
-First release. Parts list (PN-####) with pack math, ordering and delivery tracking, and an automatic Status and Next Step. Dashboard, Delivery Timeline and Shopping List (READ ONLY). Document Release tab for the project's own releases.
+    [Download 1.0.0 (.xlsx)](https://github.com/syseng-toolkit/syseng-toolkit.github.io/releases/download/bom-v1.0.0/syseng-toolkit-bom-1.0.0.xlsx)

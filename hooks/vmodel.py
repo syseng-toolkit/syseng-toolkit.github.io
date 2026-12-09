@@ -166,13 +166,12 @@ def view_url(t):
 
 def preview(data, key):
     t = released(data, key, "template-preview")
-    # Wide screens: the live Sheet inline. Phones: a zoomed-out thumbnail that opens it in the
-    # pop-up (sheet-preview.js), since an inline Sheet is too cramped to read or scroll there.
-    view, name = view_url(t), t["name"]
-    return (f'<iframe class="sheet-preview" src="{view}" loading="lazy" title="{name} template, live view"></iframe>'
-            f'<a class="sheet-peek sheet-preview-phone" href="{view}" data-title="{name}">'
-            f'<span class="tg-thumb"><iframe src="{view}" loading="lazy" tabindex="-1" title="{name} template, preview"></iframe></span>'
-            f'<span class="sheet-preview-tap">Tap to open the live template</span></a>')
+    # A zoomed-out live thumbnail that opens the Sheet in the large pop-up (sheet-preview.js),
+    # like the home page gallery. Without JavaScript the link opens the Sheet in a new tab.
+    view, name = html.escape(view_url(t)), html.escape(t["name"])
+    return (f'<a class="sheet-peek sheet-preview-card" href="{view}" data-title="{name}" target="_blank" rel="noopener">'
+            f'<span class="tg-thumb"><iframe src="{view}" loading="lazy" tabindex="-1" aria-hidden="true" title="{name} template, preview"></iframe></span>'
+            f'<span class="sheet-preview-tap">Open the live template ⤢</span></a>')
 
 
 def gallery(data, page_url):

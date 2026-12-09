@@ -1,4 +1,4 @@
-// Home page "Preview" links: open the template's live Sheet in a pop-up instead of a new tab.
+// Template previews (home page gallery and template pages): open the live Sheet in a pop-up instead of a new tab.
 // The link still works without JavaScript (it opens the Sheet in a new tab).
 document.addEventListener("click", (e) => {
   const a = e.target.closest("a.sheet-peek");

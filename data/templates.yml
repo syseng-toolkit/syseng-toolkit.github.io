@@ -54,8 +54,7 @@ templates:
   - name: Bill of Materials
     process: Design definition; Implementation
     key: bom
-    # RELEASE STEP: replace with the ID of the locked copy "D-003: Bill of Materials (1.0.0)" in SYS ENG TOOLKIT/Templates.
-    sheet: RELEASED_SHEET_ID_GOES_HERE
+    sheet: 19u3LR74LhQlAvwYX6bCm8gOmABgkcSaLH98rf0QDAJw
     status: released
     version: 1.0.0
     where: left:Design definition

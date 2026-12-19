@@ -5,7 +5,7 @@ Every part in the build, what it costs, what's left to buy, and when it arrives.
 !!! note "A flat (parts-only) BOM"
     One row per unique part, with its quantity for one build. There are no sub-assemblies or indented levels, so the sheet doesn't work with an indented (multi-level) BOM. If a part is used in several assemblies, add up its quantities in one row and say where it's used in Notes.
 
-Version 1.0.0 · released 2026-12-06 · [release notes](#release-notes)
+Version 1.1.0 · released 2026-12-19 · [release notes](#release-notes)
 
 <!-- template-buttons:bom -->
 
@@ -30,7 +30,7 @@ This is the released copy, live: scroll it, and click the tabs along the bottom.
 - **Pack Price / Pack Size:** what you actually pay and how many come in it ($9.50 for 100 screws). Leave Pack Size blank for single items.
 - **Build Cost** = Qty per Build × unit cost: what one build costs. Leaves out spares and leftover pieces. The Dashboard also shows it for all builds.
 - **Spent** = Packs Ordered × Pack Price: real money out the door, including leftovers, spares, and obsolete parts.
-- **Packs to Buy:** packs still needed to cover Total Need, rounded up to whole packs. Feeds the Shopping List.
+- **Packs to Buy:** packs still needed to cover Total Need, rounded up to whole packs. It counts whichever is more, pieces ordered or Qty Received, so parts already on hand aren't bought again. Feeds the Shopping List.
 
 ## Status and Next Step
 
@@ -53,6 +53,7 @@ Status is worked out from the quantities, against **Total Need** (Qty per Build 
 - **Ordering:** enter Packs Ordered and Order Date. Status flips to Ordered when the packs cover Total Need.
 - **Receiving:** enter Qty Received and Date Received (the latest arrival, for partial deliveries).
 - **Planning:** enter Need By (when you need it in hand). Order By = Need By minus Lead Time, and goes red if it has passed while the part still needs ordering.
+- **Jump to a part:** on the Shopping List, the Dashboard's On order list and the Delivery Timeline, each Part # is a link to its row on the BOM tab: click it, then the link, to go there and edit (Google Sheets only).
 - **Delivery Timeline:** set the yellow cells at the top: Start (`=TODAY()-14` keeps it rolling), Days per column (1 = daily, 7 = weekly) and Subsystem. ◆ estimated arrival, ✓ received, ⚑ need by. Bars: blue ordered, yellow partly received, gray received, red late or landing after Need By, light orange not ordered yet (shown as if ordered today); the collapsible legend at the top uses the same colors.
 
 ## Columns
@@ -85,19 +86,29 @@ Status is worked out from the quantities, against **Total Need** (Qty per Build 
 | Build Cost (auto) | Auto | Qty per Build × Unit Cost, for one build. |
 | Spent (auto) | Auto | Packs Ordered × Pack Price. |
 | Pieces Ordered (auto) | Auto | Packs Ordered × Pack Size. |
-| Packs to Buy (auto) | Auto | Packs still to buy after Packs Ordered. |
+| Packs to Buy (auto) | Auto | Packs still to buy after what's ordered or already received, whichever is more. |
 | Cost to Buy (auto) | Auto | Packs to Buy × Pack Price. |
 | Est. Arrival (auto) | Auto | Order Date + Lead Time. |
 | Order By (auto) | Auto | Latest date to order and still have it by Need By. |
 
 ## Google Sheets and Excel
 
-The template is usable in both apps, including the charts and the Delivery Timeline. Two extra features work in Google Sheets only: pop-up warnings on any edits to the README and READ ONLY tabs, and a bright pink warning when any formula in a gray cell is overwritten.
+The template is usable in both apps, including the charts and the Delivery Timeline. Three extra features work in Google Sheets only: pop-up warnings on any edits to the README and READ ONLY tabs, a bright pink warning when any formula in a gray cell is overwritten, and the Part # links to the BOM row (in Excel the Part # shows, but the link doesn't work).
 
 ---
 
 ## Release notes
-???+ note "1.0.0 · 2026-12-06"
+???+ note "1.1.0 · 2026-12-19"
+
+    **New features:** each Part # on the Shopping List, the Dashboard's On order list and the Delivery Timeline is a link to its row on the BOM tab, to jump there and edit it (Google Sheets only; in Excel the Part # still shows, but its link doesn't work).
+
+    **Bug fixes:** Packs to Buy counts parts already received: it buys Total Need minus the larger of pieces ordered and Qty Received, so parts on hand aren't bought again. Cost to Buy, the Shopping List and Next Step follow it.
+
+    **Breaking changes:** none. A copy on 1.0.0 can keep working as it is.
+
+    [Download 1.1.0 (.xlsx)](https://github.com/syseng-toolkit/syseng-toolkit.github.io/releases/download/bom-v1.1.0/syseng-toolkit-bom-1.1.0.xlsx)
+
+??? note "1.0.0 · 2026-12-06"
 
     First release. Flat (parts-only) parts list (PN-####) with pack math, a number-of-builds input, ordering and delivery tracking, and an automatic Status and Next Step. Dashboard, Delivery Timeline and Shopping List (READ ONLY). Document Release tab for the project's own releases.
 

@@ -54,9 +54,9 @@ templates:
   - name: Bill of Materials
     process: Design definition; Implementation
     key: bom
-    sheet: 19u3LR74LhQlAvwYX6bCm8gOmABgkcSaLH98rf0QDAJw
+    sheet: 1a4mNWeFhluntGpMNDYeyT2CMKLRmOpmRCrTtAok8_xY
     status: released
-    version: 1.0.0
+    version: 1.1.0
     where: left:Design definition
     stage: "The parts: cost, what's left to buy, deliveries"
     about: Parts, cost, what's left to buy, and deliveries.

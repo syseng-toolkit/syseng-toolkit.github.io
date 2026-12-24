@@ -1,0 +1,57 @@
+# Made by tools/column_notes.py from the released template's header notes. Don't edit by hand.
+version: 1.0.0
+tabs:
+  Document List:
+  - cell: A1
+    name: ID
+    note: Typed. D-### for this project. Never reused or renumbered; turns red if two rows share it.
+  - cell: B1
+    name: Title
+    note: Typed. The document's name, as people call it.
+  - cell: C1
+    name: Type
+    note: 'Typed. What kind of document it is: Sheet template, Google Doc, draw.io diagram, repo, CAD, link page...'
+  - cell: D1
+    name: Release
+    note: Typed. The document's own release or version (for example 1.0, 2.1 or Rev A).
+  - cell: E1
+    name: Status
+    note: WIP = being built · Proposed = ready for review · Active = in use · Obsolete = retired (keep the row)
+    dropdown: true
+  - cell: F1
+    name: Location
+    note: 'Typed. Where it lives, in words: a folder (e.g. 01-Systems), GitHub (the project repo) or Onshape. It still tells people where to look if the link breaks or they only have the Excel copy.'
+  - cell: G1
+    name: Link
+    note: Typed. A link to open it. =HYPERLINK("url","Open") keeps the cell short.
+  - cell: H1
+    name: Created By
+    note: Typed. Who made it.
+  - cell: I1
+    name: Date Added
+    note: Typed. Date it was added to this list.
+  - cell: J1
+    name: Notes
+    note: Typed. Anything else, e.g. what it replaces.
+  Template History:
+  - cell: A1
+    name: Date
+    note: Typed. The day this version was released (yyyy-mm-dd).
+  - cell: B1
+    name: Version
+    note: 'Typed. The template''s semantic version, MAJOR.MINOR.PATCH: MAJOR for breaking changes, MINOR for new features, PATCH for fixes. Your project''s copy is on the version in the last row.'
+  - cell: C1
+    name: New features
+    note: Typed. What's new in this release.
+  - cell: D1
+    name: Bug fixes
+    note: Typed. Bugs fixed in this release.
+  - cell: E1
+    name: Breaking changes
+    note: Typed. Changes that can break a project's existing copy (renamed, moved or removed columns or tabs) and what to do about them. Read these before updating a project.
+  - cell: F1
+    name: Other notable
+    note: 'Typed. Anything else worth knowing: README, formatting, examples.'
+  - cell: G1
+    name: Released by
+    note: Typed. Who released it.

@@ -1,0 +1,126 @@
+# Made by tools/column_notes.py from the released template's header notes. Don't edit by hand.
+version: 1.1.0
+tabs:
+  BOM:
+  - cell: A1
+    name: 'Part #'
+    note: Typed. Part number PN-#### (the next free one is on the README). Never reused or renumbered. Turns red if two rows share it.
+  - cell: B1
+    name: Description
+    note: Typed. What the part is, specific enough to reorder (size, rating, model). A row counts as a part once this is filled.
+  - cell: C1
+    name: Subsystem
+    note: Typed, dropdown (names live on Lists). Which subsystem uses the part. Drives cost by subsystem on the Dashboard and the Delivery Timeline filter.
+    dropdown: true
+  - cell: D1
+    name: Qty per Build
+    note: 'Typed. Pieces needed for one build. Total Need multiplies it by the number of builds (Dashboard, yellow cell); Build Cost uses it for one build. Flat BOM: one row per unique part, with its total quantity for one build.'
+  - cell: E1
+    name: Spares
+    note: Typed, optional. Extra pieces to keep on hand, in total (not per build). Added into Total Need; not in Build Cost.
+  - cell: F1
+    name: Total Need (auto)
+    note: 'Qty per Build × number of builds + Spares. This is the number Status, Packs to Buy and Next Step work from. Auto: calculated, don''t type here (turns pink if typed over).'
+  - cell: G1
+    name: Supplier
+    note: Typed. Where you buy it. The Shopping List groups by this and Next Step names it.
+  - cell: H1
+    name: Link / Supplier P/N
+    note: Typed. Product page link or the supplier's part number.
+  - cell: I1
+    name: Pack Price
+    note: What you actually pay for one pack/bag/box (or one item).
+  - cell: J1
+    name: Pack Size
+    note: How many pieces come in one pack. Leave blank for single items.
+  - cell: K1
+    name: Packs Needed (auto)
+    note: 'Packs it takes to cover Total Need: Total Need ÷ Pack Size, rounded up (need 50 in 100-packs = 1 pack). This is the number to order from scratch. Packs to Buy (further right) is what''s still left after Packs Ordered. Auto: calculated, don''t type here (turns pink if typed over).'
+  - cell: L1
+    name: Packs Ordered
+    note: THIS MARKS A PART AS ORDERED. Type how many packs you bought. Status flips from Need to order to Ordered once Packs × Pack Size covers Total Need.
+  - cell: M1
+    name: Order Date
+    note: Date you placed the order. Turns yellow if Packs Ordered is filled but this isn't. Drives Est. Arrival and the Delivery Timeline.
+  - cell: N1
+    name: Lead Time (days)
+    note: Typical days from order to arrival. Also used to project arrival for parts not ordered yet.
+  - cell: O1
+    name: Need By
+    note: Date you need this part in hand (e.g. a milestone date). Order By = Need By minus Lead Time.
+  - cell: P1
+    name: Qty Received
+    note: 'Pieces actually in hand. Moves Status to Partial, then Received. Already had the part (on hand, nothing to order)? Type the count here and leave Packs Ordered blank: it comes off the Shopping List.'
+  - cell: Q1
+    name: Date Received
+    note: Date the parts arrived (for partial deliveries, the latest arrival). Turns yellow if Qty Received is filled but this isn't. Used by Next Step and as the actual arrival on the Delivery Timeline.
+  - cell: R1
+    name: Bought By
+    note: Typed, dropdown (names live on Lists). Who placed the order.
+    dropdown: true
+  - cell: S1
+    name: Obsolete
+    note: 'Checkbox. Tick instead of deleting the row: it keeps its PN and stays in Spent, but drops out of Build Cost and the Shopping List.'
+  - cell: T1
+    name: Notes
+    note: 'Typed. Anything else: alternates, why this part, the requirement it serves.'
+  - cell: U1
+    name: Status (auto)
+    note: 'Need to order / Ordered / Partial / Received / Obsolete / Set qty, worked out from the quantities. Auto: calculated, don''t type here (turns pink if typed over).'
+  - cell: V1
+    name: Next Step (auto)
+    note: 'Plain-English reason for the Status and what to do next: how many more to buy, from whom and for how much, order-by or arrival dates, and which inputs are missing. Red if the order-by date has passed or delivery lands after Need By. Auto: calculated, don''t type here (turns pink if typed over).'
+  - cell: W1
+    name: Unit Cost (auto)
+    note: 'Pack Price ÷ Pack Size: the cost of one piece. Auto: calculated, don''t type here (turns pink if typed over).'
+  - cell: X1
+    name: Build Cost (auto)
+    note: 'Qty per Build × Unit Cost: what this part costs in one build. Excludes spares, leftovers and obsolete parts. The Dashboard multiplies by the number of builds. Auto: calculated, don''t type here (turns pink if typed over).'
+  - cell: Y1
+    name: Spent (auto)
+    note: 'Packs Ordered × Pack Price: money actually spent, including leftovers and obsolete parts. Auto: calculated, don''t type here (turns pink if typed over).'
+  - cell: Z1
+    name: Pieces Ordered (auto)
+    note: 'Packs Ordered × Pack Size. Auto: calculated, don''t type here (turns pink if typed over).'
+  - cell: AA1
+    name: Packs to Buy (auto)
+    note: 'Packs still to buy to cover Total Need after what''s already covered: Packs Ordered × Pack Size or Qty Received, whichever is more (so parts you already had on hand, entered as Qty Received with no order, aren''t listed). Feeds the Shopping List and Cost to Buy. Auto: calculated, don''t type here (turns pink if typed over).'
+  - cell: AB1
+    name: Cost to Buy (auto)
+    note: 'Packs to Buy × Pack Price. Auto: calculated, don''t type here (turns pink if typed over).'
+  - cell: AC1
+    name: Est. Arrival (auto)
+    note: 'Order Date + Lead Time. Auto: calculated, don''t type here (turns pink if typed over).'
+  - cell: AD1
+    name: Order By (auto)
+    note: 'Latest date to place the order and still have it by Need By. Red if passed and not ordered. Auto: calculated, don''t type here (turns pink if typed over).'
+  Dashboard (READ ONLY):
+  - cell: B4
+    name: Number of builds
+    note: Type how many builds (units) you're making. Total Need, Packs to Buy, the Shopping List and Next Step cover all of them; Build Cost stays per build.
+  Lists:
+  - cell: D1
+    name: Timeline filter (auto)
+    note: 'Choices for the Delivery Timeline''s Subsystem filter: All, then every subsystem in column A. Fills itself; don''t type here.'
+  Template History:
+  - cell: A1
+    name: Date
+    note: Typed. The day this version was released (yyyy-mm-dd).
+  - cell: B1
+    name: Version
+    note: 'Typed. The template''s semantic version, MAJOR.MINOR.PATCH: MAJOR for breaking changes, MINOR for new features, PATCH for fixes. Your project''s copy is on the version in the last row.'
+  - cell: C1
+    name: New features
+    note: Typed. What's new in this release.
+  - cell: D1
+    name: Bug fixes
+    note: Typed. Bugs fixed in this release.
+  - cell: E1
+    name: Breaking changes
+    note: Typed. Changes that can break a project's existing copy (renamed, moved or removed columns or tabs) and what to do about them. Read these before updating a project.
+  - cell: F1
+    name: Other notable
+    note: 'Typed. Anything else worth knowing: README, formatting, examples.'
+  - cell: G1
+    name: Released by
+    note: Typed. Who released it.

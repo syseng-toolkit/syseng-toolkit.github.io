@@ -1,0 +1,114 @@
+# Made by tools/column_notes.py from the released template's header notes. Don't edit by hand.
+version: 1.0.0
+tabs:
+  Requirements:
+  - cell: A1
+    name: ID
+    note: Typed. REQ-### (the next free ID is on the README). Never reused or renumbered. Turns red if two rows share it.
+  - cell: B1
+    name: Title
+    note: Typed. A short name (2-5 words) used in lists, the Trace Tree and the Dashboard.
+  - cell: C1
+    name: Requirement (one "shall" statement)
+    note: Typed. One 'shall' statement per row that can be checked pass/fail by the Verification method. Give the number, units and tolerance when it's about a quantity. Check flags missing text or a missing 'shall'.
+  - cell: D1
+    name: Subsystem
+    note: Typed, dropdown (names live on Lists). Which subsystem owns it. Drives the By Subsystem tab and the Dashboard.
+    dropdown: true
+  - cell: E1
+    name: Parent
+    note: Typed. The one REQ-### this flows down from; leave blank for top-level requirements. Drives Children and the Trace Tree. Check flags a parent that doesn't exist or is Obsolete.
+    dropdown: true
+  - cell: F1
+    name: Related
+    note: Typed, optional. Comma-separated REQ-### that interact with this one but aren't in its flow-down (e.g. REQ-003, REQ-005). Those requirements list this one under Linked From.
+  - cell: G1
+    name: Priority
+    note: Typed, dropdown. Must / Should / Could.
+    dropdown: true
+  - cell: H1
+    name: Status
+    note: 'Typed, dropdown. Draft / Needs Review / Accepted / Verified / Obsolete (the README says what each means). Never delete a requirement: mark it Obsolete.'
+    dropdown: true
+  - cell: I1
+    name: Verification
+    note: 'Typed, dropdown. How it will be proven: Test / Design / Analysis / Inspection. Check flags it if blank.'
+    dropdown: true
+  - cell: J1
+    name: Rationale
+    note: Typed. Why this requirement exists and where its number comes from.
+  - cell: K1
+    name: Owner
+    note: Typed, dropdown (names live on Lists). The one person responsible for it.
+    dropdown: true
+  - cell: L1
+    name: Notes
+    note: Typed. Anything else.
+  - cell: M1
+    name: Children (auto)
+    note: 'Requirements whose Parent is this one (up to 5, then +N more). Auto: calculated, don''t type here (turns pink if typed over).'
+  - cell: N1
+    name: Linked From (auto)
+    note: 'Requirements that list this one under Related. Auto: calculated, don''t type here (turns pink if typed over).'
+  - cell: O1
+    name: Check (auto)
+    note: 'Writing and link problems: no text, no ''shall'', no verification method, a bad Parent or Related ID. Blank means fine. Auto: calculated, don''t type here (turns pink if typed over).'
+  - cell: P1
+    name: Last Changed (auto)
+    note: 'Date of this requirement''s latest Change Log line. Auto: calculated, don''t type here (turns pink if typed over).'
+  - cell: Q1
+    name: '# Changes (auto)'
+    note: 'How many Change Log lines this requirement has. Auto: calculated, don''t type here (turns pink if typed over).'
+  Change Log:
+  - cell: A1
+    name: Date
+    note: Typed. Date of the change (Ctrl+; types today). Add new lines at the bottom, newest last.
+  - cell: B1
+    name: REQ ID
+    note: Typed. The REQ-### that changed.
+    dropdown: true
+  - cell: C1
+    name: What Changed
+    note: Typed, dropdown. Added / Wording / Value / number / Status / Verification / Parent / links / Obsoleted / Other.
+    dropdown: true
+  - cell: D1
+    name: Was
+    note: Typed. The old value or wording.
+  - cell: E1
+    name: Now
+    note: Typed. The new value or wording.
+  - cell: F1
+    name: Reason
+    note: Typed. Why it changed.
+  - cell: G1
+    name: By
+    note: Typed. Who made the change.
+    dropdown: true
+  - cell: H1
+    name: Title (auto)
+    note: 'The requirement''s Title, looked up from REQ ID (''ID not found'' if there''s no such requirement). Auto: calculated, don''t type here (turns pink if typed over).'
+  - cell: I1
+    name: Children to check (auto)
+    note: 'Heads-up only: that requirement''s children, which may need updating after a content change. Blank for Added, Status and Verification changes. Nothing changes automatically. Auto: calculated, don''t type here (turns pink if typed over).'
+  Template History:
+  - cell: A1
+    name: Date
+    note: Typed. The day this version was released (yyyy-mm-dd).
+  - cell: B1
+    name: Version
+    note: 'Typed. The template''s semantic version, MAJOR.MINOR.PATCH: MAJOR for breaking changes, MINOR for new features, PATCH for fixes. Your project''s copy is on the version in the last row.'
+  - cell: C1
+    name: New features
+    note: Typed. What's new in this release.
+  - cell: D1
+    name: Bug fixes
+    note: Typed. Bugs fixed in this release.
+  - cell: E1
+    name: Breaking changes
+    note: Typed. Changes that can break a project's existing copy (renamed, moved or removed columns or tabs) and what to do about them. Read these before updating a project.
+  - cell: F1
+    name: Other notable
+    note: 'Typed. Anything else worth knowing: README, formatting, examples.'
+  - cell: G1
+    name: Released by
+    note: Typed. Who released it.

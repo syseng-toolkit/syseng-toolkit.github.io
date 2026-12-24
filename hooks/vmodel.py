@@ -5,6 +5,8 @@ Placeholders a page can use (each on its own line):
   <!-- templates-table:home -->    released and coming-soon templates: name, what it's for, release
   <!-- templates-table:stage -->   templates placed along the V: name, stage, release
   <!-- templates-table:project --> templates for the whole project: name, what it does, release
+  <!-- template-columns:<key>:<tab> -->        a tab's columns, from data/columns/<key>.yml
+  <!-- template-columns:<key>:<tab>:A-K -->    the same, only those columns of the tab
 """
 import html
 import os
@@ -223,8 +225,53 @@ def table(data, kind, page_src):
     return "\n".join([head] + body)
 
 
+def column_kind(name, note, dropdown=False):
+    """(how it's filled in, the note without that part) from a header note."""
+    auto = re.search(r"(?:^|\s)Auto(?:[:,] [^.]*don't type here[^.]*)?\.$", note)
+    if auto or "(auto)" in name:
+        return "Auto", (note[:auto.start()] if auto else note).strip()
+    m = re.match(r"Typed(, dropdown)?(, (?:required|optional))?(?: \(([^)]*)\))?[.:]\s*", note)
+    if m:
+        extra = f" {m[3][0].upper()}{m[3][1:]}." if m[3] else ""
+        rest = note[m.end():]
+        return ("Dropdown" if m[1] else "Typed") + (m[2] or ""), rest[:1].upper() + rest[1:] + extra
+    if note.startswith("Typed, dropdown "):
+        return "Dropdown", "D" + note[len("Typed, d"):]
+    if note.startswith("Checkbox. "):
+        return "Checkbox", note[len("Checkbox. "):]
+    return "Dropdown" if dropdown else "Typed", note
+
+
+def md_cell(text):
+    text = html.escape(text, quote=False)
+    for ch in "|*_`[]":
+        text = text.replace(ch, f"&#{ord(ch)};")
+    return re.sub(r"(?<![\w-])[A-Z]+-##+", lambda m: f"<code>{m[0]}</code>", text)
+
+
+def columns(data, m):
+    """The column table, indented like its placeholder so it can sit inside a dropdown."""
+    indent, key, tab, span = m.groups()
+    path = os.path.join(os.path.dirname(DATA), "columns", f"{key}.yml")
+    with open(path, encoding="utf-8") as f:
+        d = yaml.safe_load(f)
+    version = released(data, key, "template-columns")["version"]
+    if str(d["version"]) != str(version):
+        raise ValueError(f"data/columns/{key}.yml is from {d['version']}, but templates.yml says {version}: run tools/column_notes.py on the {version} file")
+    if tab not in d["tabs"]:
+        raise ValueError(f"data/columns/{key}.yml has no tab {tab!r}")
+    pos = lambda c: (len(c), c)
+    first, last = span.split("-") if span else ("A", "ZZZ")
+    rows = [r for r in d["tabs"][tab] if pos(first) <= pos(re.match("[A-Z]+", r["cell"])[0]) <= pos(last)]
+    out = ["| Column | Filled in | What goes in it |", "|---|---|---|"]
+    for r in rows:
+        kind, note = column_kind(r["name"], r["note"], r.get("dropdown"))
+        out.append(f"| {md_cell(r['name'])} | {kind} | {md_cell(note)} |")
+    return "\n".join(indent + line for line in out)
+
+
 def on_page_markdown(markdown, page, config, files):
-    if not any(m in markdown for m in ("<!-- vmodel -->", "<!-- templates-table:", "<!-- template-buttons:", "<!-- template-preview:", "<!-- templates-gallery -->")):
+    if not any(m in markdown for m in ("<!-- vmodel -->", "<!-- templates-table:", "<!-- template-buttons:", "<!-- template-preview:", "<!-- template-columns:", "<!-- templates-gallery -->")):
         return markdown
     data = load()
     src = page.file.src_uri
@@ -234,4 +281,5 @@ def on_page_markdown(markdown, page, config, files):
     markdown = re.sub(r"<!-- template-buttons:([\w-]+) -->", lambda m: buttons(data, m.group(1)), markdown)
     markdown = markdown.replace("<!-- templates-gallery -->", gallery(data, page.url))
     markdown = re.sub(r"<!-- template-preview:([\w-]+) -->", lambda m: preview(data, m.group(1)), markdown)
+    markdown = re.sub(r"(?m)^([ ]*)<!-- template-columns:([\w-]+):([^:\n]+?)(?::([A-Z]+-[A-Z]+))? -->", lambda m: columns(data, m), markdown)
     return markdown

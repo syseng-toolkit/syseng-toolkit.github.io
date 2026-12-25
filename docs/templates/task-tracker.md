@@ -2,7 +2,7 @@
 
 Tasks and milestones, run in sprints. Tasks is the backlog, and each sprint gets its own tab. The Dashboard and Gantt chart build themselves. Works in Google Sheets and Excel.
 
-Version 1.0.0 · released RELEASE_DATE · [release notes](#release-notes)
+Version 1.0.0 · released 2026-12-24 · [release notes](#release-notes)
 
 <!-- template-buttons:task-tracker -->
 
@@ -102,12 +102,12 @@ What goes in each tab. Auto columns fill themselves.
 
 ## Google Sheets and Excel
 
-RELEASE_TODO (after the Excel check: do the ↗ links work?) Everything calculates in both. These extras work in Google Sheets only: the ↗ links, pop-up warnings on edits to the README and READ ONLY tabs, a pink warning when a formula is overwritten, and a red ID when a row is missing its formulas.
+Everything calculates in both. These extras work in Google Sheets only: pop-up warnings on edits to the README and READ ONLY tabs, a pink warning when a formula is overwritten, and a red ID when a row is missing its formulas.
 
 ---
 
 ## Release notes
-???+ note "1.0.0 · RELEASE_DATE"
+???+ note "1.0.0 · 2026-12-24"
 
     First release. A task backlog with owners, dependencies and automatic flags; one tab per sprint, with unfinished work carried forward; milestones, a Gantt chart, a Dashboard and a Sprint Log.
 

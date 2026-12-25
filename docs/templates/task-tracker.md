@@ -29,18 +29,20 @@ This is the released copy, live and read-only. Use **Make a copy** to get your o
 
 1. **Review.** Set each task's Status on the current sprint tab. For Done tasks, type the Completed date on Tasks.
 2. **Start the next sprint.** Duplicate **Blank sprint** (in Excel: Move or Copy, then Create a copy), rename it to the next sprint, such as S3, and fill in the yellow cells.
-3. **Plan.** Pick tasks in column A. Unfinished ones from earlier sprints are listed on the right. New work goes on Tasks first.
+3. **Plan.** Pick tasks in column A. Unfinished ones from earlier sprints are listed on the right, and they keep their status. New work goes on Tasks first.
 4. **Check.** Fix what the Flag column says, then look over the Dashboard and Gantt.
 
 ??? note "Sprint length and banner colors"
 
-    Sprints can be any length, up to 30 sprints of 60 tasks each. The banner at the top of each tab shows where it stands: green for the current sprint, gray for past, blue for upcoming. Red means the dates are missing or the tab name doesn't match its sprint.
+    Sprints can be any length, up to 30 sprints of 60 tasks each. The banner at the top of each tab shows where it stands: green for the current sprint, gray for past, blue for upcoming. Red means the dates are missing or wrong, or the tab name doesn't match its sprint.
 
 ??? note "Status"
 
     Set it on the sprint tab: Not started, In progress, In review (waiting for someone to check it), Blocked, Paused, Done or Canceled. Tasks shows the status from the latest sprint, or Backlog if the task isn't in one.
 
-    **Status Override** on Tasks finishes, drops or pauses a task without opening its sprint tab. It wins until you clear it.
+    Once a task is on a newer sprint, its row on the older tab turns gray and says **Moved to S#**. Change its status on the newer tab.
+
+    **Status Override** on Tasks changes a task's status without opening its sprint tab. It wins until you clear it.
 
 ??? note "Flags"
 

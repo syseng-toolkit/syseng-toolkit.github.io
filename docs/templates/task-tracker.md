@@ -38,7 +38,7 @@ This is the released copy, live and read-only. Use **Make a copy** to get your o
 
 ??? note "Status"
 
-    Set it on the sprint tab: Not started, In progress, In review (waiting for someone to check it), Blocked, Paused, Done or Canceled. Tasks shows the status from the latest sprint, or Backlog if the task isn't in one.
+    Set it on the sprint tab: Not started, In progress, In review, Blocked, Paused, Done or Canceled. Tasks shows the status from the latest sprint, or Backlog if the task isn't in one.
 
     Once a task is on a newer sprint, its row on the older tab turns gray and says **Moved to S#**. Change its status on the newer tab.
 

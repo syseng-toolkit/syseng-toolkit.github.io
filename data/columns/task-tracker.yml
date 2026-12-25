@@ -37,7 +37,7 @@ tabs:
     note: 'From Tasks (change dates there). Auto: calculated, don''t type here (turns pink if typed over).'
   - cell: H5
     name: Status
-    note: 'Dropdown. Starts as the task''s status from its last sprint (Not started if it''s new); pick a new one as work moves. Not started / In progress / In review (finished, waiting for someone else to check it) / Blocked / Paused / Done / Canceled. If you clear it, it counts as Not started. The task''s latest sprint sets its Status on Tasks, the Dashboard and the Gantt. Gray row = the task moved to a newer sprint: change it there. Row crossed out = Canceled. Only Status crossed out = replaced by Status Override on Tasks; Flag says what it is now.'
+    note: 'Dropdown. Starts as the task''s status from its last sprint (Not started if it''s new); pick a new one as work moves. Not started / In progress / In review / Blocked / Paused / Done / Canceled. If you clear it, it counts as Not started. The task''s latest sprint sets its Status on Tasks, the Dashboard and the Gantt. Gray row = the task moved to a newer sprint: change it there. Row crossed out = Canceled. Only Status crossed out = replaced by Status Override on Tasks; Flag says what it is now.'
   - cell: I5
     name: Notes this sprint
     note: 'Typed. Anything about this task this sprint: what''s left, why it slipped, who it''s waiting on.'
@@ -95,7 +95,7 @@ tabs:
     note: 'From Tasks (change dates there). Auto: calculated, don''t type here (turns pink if typed over).'
   - cell: H5
     name: Status
-    note: 'Dropdown. Starts as the task''s status from its last sprint (Not started if it''s new); pick a new one as work moves. Not started / In progress / In review (finished, waiting for someone else to check it) / Blocked / Paused / Done / Canceled. If you clear it, it counts as Not started. The task''s latest sprint sets its Status on Tasks, the Dashboard and the Gantt. Gray row = the task moved to a newer sprint: change it there. Row crossed out = Canceled. Only Status crossed out = replaced by Status Override on Tasks; Flag says what it is now.'
+    note: 'Dropdown. Starts as the task''s status from its last sprint (Not started if it''s new); pick a new one as work moves. Not started / In progress / In review / Blocked / Paused / Done / Canceled. If you clear it, it counts as Not started. The task''s latest sprint sets its Status on Tasks, the Dashboard and the Gantt. Gray row = the task moved to a newer sprint: change it there. Row crossed out = Canceled. Only Status crossed out = replaced by Status Override on Tasks; Flag says what it is now.'
   - cell: I5
     name: Notes this sprint
     note: 'Typed. Anything about this task this sprint: what''s left, why it slipped, who it''s waiting on.'
@@ -153,7 +153,7 @@ tabs:
     note: 'From Tasks (change dates there). Auto: calculated, don''t type here (turns pink if typed over).'
   - cell: H5
     name: Status
-    note: 'Dropdown. Starts as the task''s status from its last sprint (Not started if it''s new); pick a new one as work moves. Not started / In progress / In review (finished, waiting for someone else to check it) / Blocked / Paused / Done / Canceled. If you clear it, it counts as Not started. The task''s latest sprint sets its Status on Tasks, the Dashboard and the Gantt. Gray row = the task moved to a newer sprint: change it there. Row crossed out = Canceled. Only Status crossed out = replaced by Status Override on Tasks; Flag says what it is now.'
+    note: 'Dropdown. Starts as the task''s status from its last sprint (Not started if it''s new); pick a new one as work moves. Not started / In progress / In review / Blocked / Paused / Done / Canceled. If you clear it, it counts as Not started. The task''s latest sprint sets its Status on Tasks, the Dashboard and the Gantt. Gray row = the task moved to a newer sprint: change it there. Row crossed out = Canceled. Only Status crossed out = replaced by Status Override on Tasks; Flag says what it is now.'
   - cell: I5
     name: Notes this sprint
     note: 'Typed. Anything about this task this sprint: what''s left, why it slipped, who it''s waiting on.'

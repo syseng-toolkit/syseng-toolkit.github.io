@@ -2,7 +2,7 @@
 
 Tasks and milestones, run in sprints. Tasks is the backlog, and each sprint gets its own tab. The Dashboard and Gantt chart build themselves. Works in Google Sheets and Excel.
 
-Version 1.0.0 · released 2026-12-24 · [release notes](#release-notes)
+Version 1.0.1 · released 2026-12-24 · [release notes](#release-notes)
 
 <!-- template-buttons:task-tracker -->
 
@@ -107,7 +107,13 @@ Everything calculates in both. These extras work in Google Sheets only: pop-up w
 ---
 
 ## Release notes
-???+ note "1.0.0 · 2026-12-24"
+???+ note "1.0.1 · 2026-12-24"
+
+    Column hints are much shorter. Nothing else changed, so there's no need to update a copy on 1.0.0.
+
+    [Download 1.0.1 (.xlsx)](https://github.com/syseng-toolkit/syseng-toolkit.github.io/releases/download/task-tracker-v1.0.1/syseng-toolkit-task-tracker-1.0.1.xlsx)
+
+??? note "1.0.0 · 2026-12-24"
 
     First release. A task backlog with owners, dependencies and automatic flags; one tab per sprint, with unfinished work carried forward; milestones, a Gantt chart, a Dashboard and a Sprint Log.
 

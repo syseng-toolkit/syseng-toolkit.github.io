@@ -84,7 +84,10 @@ templates:
 
   - name: Task Tracker
     process: Project planning; Project assessment and control
-    status: soon
+    key: task-tracker
+    sheet: 1DXSJyzltr6f-3wxuBK5HYvPKk4f8d8y5ZhxAauMqL94
+    status: released
+    version: 1.0.0
     where: project
     about: Tasks, milestones and sprints, with a Gantt chart.
 

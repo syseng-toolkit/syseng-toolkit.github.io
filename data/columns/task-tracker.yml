@@ -37,16 +37,132 @@ tabs:
     note: 'From Tasks (change dates there). Auto: calculated, don''t type here (turns pink if typed over).'
   - cell: H5
     name: Status
-    note: Typed, dropdown. Not started / In progress / In review (finished, waiting for someone else to check it) / Blocked / Paused / Done / Canceled. Blank = Not started. The task's latest sprint sets its Status on Tasks, the Dashboard and the Gantt. Crossed out = replaced by Status Override on Tasks; Flag says what it is now.
+    note: 'Dropdown. Starts as the task''s status from its last sprint (Not started if it''s new); pick a new one as work moves. Not started / In progress / In review (finished, waiting for someone else to check it) / Blocked / Paused / Done / Canceled. If you clear it, it counts as Not started. The task''s latest sprint sets its Status on Tasks, the Dashboard and the Gantt. Gray row = the task moved to a newer sprint: change it there. Row crossed out = Canceled. Only Status crossed out = replaced by Status Override on Tasks; Flag says what it is now.'
   - cell: I5
     name: Notes this sprint
     note: 'Typed. Anything about this task this sprint: what''s left, why it slipped, who it''s waiting on.'
   - cell: J5
     name: Flag (auto)
-    note: '''Marked Done on Tasks'' (or Canceled, Paused; green) = Status Override on Tasks replaced the Status typed here. Then problems with this row (Listed twice on this tab · Renamed on Tasks: pick it again, not shown on past sprints · Not on Tasks), then the task''s Flag from Tasks (overdue, waiting on, missing dates...). Auto: calculated, don''t type here (turns pink if typed over).'
+    note: '''Marked Done on Tasks'' (or any other status; green) = Status Override on Tasks replaced the Status picked here. Then problems with this row (Listed twice on this tab · Renamed on Tasks: pick it again, not shown on past sprints · Not on Tasks), then the task''s Flag from Tasks (overdue, waiting on, missing dates...). Auto: calculated, don''t type here (turns pink if typed over).'
   - cell: K5
     name: Next sprint (auto)
-    note: 'Shows ''Carried to S#'' when the task isn''t finished and is on next sprint''s tab too. Auto: calculated, don''t type here (turns pink if typed over).'
+    note: 'Shows ''Moved to S#'' and grays out the row once the task is on a newer sprint tab (the newest one). Update the task there: this row is just the record of how this sprint ended. Auto: calculated, don''t type here (turns pink if typed over).'
+  - cell: N5
+    name: ID
+    note: 'Tasks from any earlier sprint that aren''t Done or Canceled and aren''t on this tab or a later one. Pick the task in column A to carry it over; it then drops off this list. Shows the first 20. Auto: don''t type here.'
+  - cell: O5
+    name: Task
+    note: From Tasks. Auto.
+  - cell: P5
+    name: Owner
+    note: From Tasks. Auto.
+  - cell: Q5
+    name: Last status
+    note: Its status on the last sprint tab it was on (blank there = Not started), with that sprint in brackets. Auto.
+  S2:
+  - cell: B2
+    name: Goal
+    note: Typed. This sprint's goal in one line. Type it when you make the tab. Sprint Log lists every sprint's goal.
+  - cell: B3
+    name: Sprint
+    note: Typed, dropdown. This tab's sprint (S1, S2...). The tab's name must be the same, or the banner turns red.
+  - cell: E3
+    name: Starts
+    note: 'Typed. First day of this sprint. (Example: this one follows today''s date so the example stays current; type your own.)'
+  - cell: G3
+    name: Ends
+    note: 'Typed. Last day of this sprint (inclusive). Sprints can be any length. (Example: this one follows today''s date so the example stays current; type your own.)'
+  - cell: A5
+    name: Task (pick)
+    note: Typed, dropdown of every task on Tasks as 'ID · name'. Type part of the name or ID to search. Pick one to put that task in this sprint. New task? Add it on Tasks first.
+  - cell: B5
+    name: Open
+    note: 'Click to jump to this task''s row on Tasks. ⚠ (red) = something to fix, see Flag: listed twice on this tab, renamed on Tasks, or not on Tasks. Auto: calculated, don''t type here (turns pink if typed over).'
+  - cell: C5
+    name: Subsystem (auto)
+    note: From Tasks (Subsystem). Change it on Tasks. Use the filter arrow to show one subsystem.
+  - cell: D5
+    name: Owner (auto)
+    note: 'From Tasks (change the owner there). Auto: calculated, don''t type here (turns pink if typed over).'
+  - cell: E5
+    name: Priority (auto)
+    note: 'From Tasks. Auto: calculated, don''t type here (turns pink if typed over).'
+  - cell: F5
+    name: Start (auto)
+    note: 'From Tasks (change dates there). Auto: calculated, don''t type here (turns pink if typed over).'
+  - cell: G5
+    name: Due (auto)
+    note: 'From Tasks (change dates there). Auto: calculated, don''t type here (turns pink if typed over).'
+  - cell: H5
+    name: Status
+    note: 'Dropdown. Starts as the task''s status from its last sprint (Not started if it''s new); pick a new one as work moves. Not started / In progress / In review (finished, waiting for someone else to check it) / Blocked / Paused / Done / Canceled. If you clear it, it counts as Not started. The task''s latest sprint sets its Status on Tasks, the Dashboard and the Gantt. Gray row = the task moved to a newer sprint: change it there. Row crossed out = Canceled. Only Status crossed out = replaced by Status Override on Tasks; Flag says what it is now.'
+  - cell: I5
+    name: Notes this sprint
+    note: 'Typed. Anything about this task this sprint: what''s left, why it slipped, who it''s waiting on.'
+  - cell: J5
+    name: Flag (auto)
+    note: '''Marked Done on Tasks'' (or any other status; green) = Status Override on Tasks replaced the Status picked here. Then problems with this row (Listed twice on this tab · Renamed on Tasks: pick it again, not shown on past sprints · Not on Tasks), then the task''s Flag from Tasks (overdue, waiting on, missing dates...). Auto: calculated, don''t type here (turns pink if typed over).'
+  - cell: K5
+    name: Next sprint (auto)
+    note: 'Shows ''Moved to S#'' and grays out the row once the task is on a newer sprint tab (the newest one). Update the task there: this row is just the record of how this sprint ended. Auto: calculated, don''t type here (turns pink if typed over).'
+  - cell: N5
+    name: ID
+    note: 'Tasks from any earlier sprint that aren''t Done or Canceled and aren''t on this tab or a later one. Pick the task in column A to carry it over; it then drops off this list. Shows the first 20. Auto: don''t type here.'
+  - cell: O5
+    name: Task
+    note: From Tasks. Auto.
+  - cell: P5
+    name: Owner
+    note: From Tasks. Auto.
+  - cell: Q5
+    name: Last status
+    note: Its status on the last sprint tab it was on (blank there = Not started), with that sprint in brackets. Auto.
+  S1:
+  - cell: B2
+    name: Goal
+    note: Typed. This sprint's goal in one line. Type it when you make the tab. Sprint Log lists every sprint's goal.
+  - cell: B3
+    name: Sprint
+    note: Typed, dropdown. This tab's sprint (S1, S2...). The tab's name must be the same, or the banner turns red.
+  - cell: E3
+    name: Starts
+    note: 'Typed. First day of this sprint. (Example: this one follows today''s date so the example stays current; type your own.)'
+  - cell: G3
+    name: Ends
+    note: 'Typed. Last day of this sprint (inclusive). Sprints can be any length. (Example: this one follows today''s date so the example stays current; type your own.)'
+  - cell: A5
+    name: Task (pick)
+    note: Typed, dropdown of every task on Tasks as 'ID · name'. Type part of the name or ID to search. Pick one to put that task in this sprint. New task? Add it on Tasks first.
+  - cell: B5
+    name: Open
+    note: 'Click to jump to this task''s row on Tasks. ⚠ (red) = something to fix, see Flag: listed twice on this tab, renamed on Tasks, or not on Tasks. Auto: calculated, don''t type here (turns pink if typed over).'
+  - cell: C5
+    name: Subsystem (auto)
+    note: From Tasks (Subsystem). Change it on Tasks. Use the filter arrow to show one subsystem.
+  - cell: D5
+    name: Owner (auto)
+    note: 'From Tasks (change the owner there). Auto: calculated, don''t type here (turns pink if typed over).'
+  - cell: E5
+    name: Priority (auto)
+    note: 'From Tasks. Auto: calculated, don''t type here (turns pink if typed over).'
+  - cell: F5
+    name: Start (auto)
+    note: 'From Tasks (change dates there). Auto: calculated, don''t type here (turns pink if typed over).'
+  - cell: G5
+    name: Due (auto)
+    note: 'From Tasks (change dates there). Auto: calculated, don''t type here (turns pink if typed over).'
+  - cell: H5
+    name: Status
+    note: 'Dropdown. Starts as the task''s status from its last sprint (Not started if it''s new); pick a new one as work moves. Not started / In progress / In review (finished, waiting for someone else to check it) / Blocked / Paused / Done / Canceled. If you clear it, it counts as Not started. The task''s latest sprint sets its Status on Tasks, the Dashboard and the Gantt. Gray row = the task moved to a newer sprint: change it there. Row crossed out = Canceled. Only Status crossed out = replaced by Status Override on Tasks; Flag says what it is now.'
+  - cell: I5
+    name: Notes this sprint
+    note: 'Typed. Anything about this task this sprint: what''s left, why it slipped, who it''s waiting on.'
+  - cell: J5
+    name: Flag (auto)
+    note: '''Marked Done on Tasks'' (or any other status; green) = Status Override on Tasks replaced the Status picked here. Then problems with this row (Listed twice on this tab · Renamed on Tasks: pick it again, not shown on past sprints · Not on Tasks), then the task''s Flag from Tasks (overdue, waiting on, missing dates...). Auto: calculated, don''t type here (turns pink if typed over).'
+  - cell: K5
+    name: Next sprint (auto)
+    note: 'Shows ''Moved to S#'' and grays out the row once the task is on a newer sprint tab (the newest one). Update the task there: this row is just the record of how this sprint ended. Auto: calculated, don''t type here (turns pink if typed over).'
   - cell: N5
     name: ID
     note: 'Tasks from any earlier sprint that aren''t Done or Canceled and aren''t on this tab or a later one. Pick the task in column A to carry it over; it then drops off this list. Shows the first 20. Auto: don''t type here.'
@@ -69,15 +185,19 @@ tabs:
   - cell: C1
     name: Milestone
     note: Typed, dropdown. The MS-## milestone this task works toward (from the Milestones tab).
+    dropdown: true
   - cell: D1
     name: Subsystem
     note: Typed, dropdown (names live on Lists). Which subsystem the work is for.
+    dropdown: true
   - cell: E1
     name: Owner
     note: Typed, dropdown (names live on Lists). Exactly one person, so it's clear who's on the hook.
+    dropdown: true
   - cell: F1
     name: Priority
     note: 'Typed, dropdown: 1 - High (red), 2 - Medium (yellow), 3 - Low (green). The number lets you sort A to Z to get the most important first. The same color shows on the sprint tabs.'
+    dropdown: true
   - cell: G1
     name: Sprints (auto)
     note: 'Every sprint this task is on, from the sprint tabs (S1, S2, S6...). Put a task in a sprint by picking its ID on that sprint''s tab. Green = it''s in this week''s sprint. Auto: calculated, don''t type here (turns pink if typed over).'
@@ -91,11 +211,13 @@ tabs:
     name: Due
     note: Typed. Planned finish date (doesn't have to match a sprint). Flagged if blank once the task is on a sprint tab. Orange when it has passed and the task isn't Done.
   - cell: K1
-    name: Status
+    name: Status (auto)
     note: 'From Status Override if it''s filled in; otherwise from the task''s latest sprint tab (blank there = Not started), or Backlog if it isn''t on one. Change status on the sprint tab, or use Status Override. Auto: calculated, don''t type here (turns pink if typed over).'
+    dropdown: true
   - cell: L1
     name: Status Override
-    note: 'Typed, dropdown, optional: Done / Canceled / Paused. Finishes, drops or pauses a task from here, and wins over the sprint tabs. On the last sprint tab the task was on, the typed Status is crossed out, Flag says ''Marked Done on Tasks'', and the sprint counts follow (unless Completed is after that sprint ended). Leave blank to follow the sprint tabs; clear it to reopen the task.'
+    note: 'Typed, dropdown, optional: any status. Changes the task''s Status from here and wins over the sprint tabs until you clear it. If the last sprint tab the task was on says something else, that Status is crossed out, Flag says ''Marked In progress on Tasks'' (or whichever you picked), and the sprint counts follow (unless Completed is after that sprint ended). Clear it to follow the sprint tabs again.'
+    dropdown: true
   - cell: M1
     name: Completed
     note: Typed. Date the task was actually finished (type it when its status goes to Done; Ctrl + ; enters today). Yellow = Done but no date yet. Orange = finished after its Due date. Shows as a ✓ on the Gantt.
@@ -131,9 +253,11 @@ tabs:
   - cell: D1
     name: Status
     note: Typed, dropdown. Planned / On track / At risk / Done.
+    dropdown: true
   - cell: E1
     name: Owner
     note: Typed, dropdown (names live on Lists). One person.
+    dropdown: true
   - cell: F1
     name: Notes
     note: Typed. Anything else.
@@ -168,3 +292,48 @@ tabs:
   - cell: H1
     name: Retro Notes
     note: Typed. What went well and what to change next sprint.
+  Lists:
+  - cell: F1
+    name: Sprint 1 start (auto, from S1's tab)
+    note: 'First sprint''s start, from S1''s tab. Auto: calculated, don''t type here.'
+  - cell: G1
+    name: Sprint start dates (auto, typed on each sprint tab)
+    note: 'Each sprint''s start date, from the yellow Starts cell on its tab (S1, S2...). Auto: calculated, don''t type here.'
+  - cell: H1
+    name: Sprint labels (auto)
+    note: 'Sprint labels for the dropdowns. Auto: calculated, don''t type here.'
+  - cell: I1
+    name: Task status on Tasks (auto)
+    note: 'Status choices for Tasks: Backlog plus the task statuses. Auto: calculated, don''t type here.'
+  - cell: J1
+    name: Current sprint (auto)
+    note: 'The sprint whose dates cover today. Auto: calculated, don''t type here.'
+  - cell: K1
+    name: Sprint end dates (auto, typed on each sprint tab)
+    note: 'Each sprint''s end date, from the yellow Ends cell on its tab (S1, S2...). Auto: calculated, don''t type here.'
+  Template History:
+  - cell: A1
+    name: Date
+    note: Typed. The day this version was released (yyyy-mm-dd).
+  - cell: B1
+    name: Version
+    note: 'Typed. The template''s semantic version, MAJOR.MINOR.PATCH: MAJOR for breaking changes, MINOR for new features, PATCH for fixes. Your project''s copy is on the version in the last row.'
+  - cell: C1
+    name: New features
+    note: Typed. What's new in this release.
+  - cell: D1
+    name: Bug fixes
+    note: Typed. Bugs fixed in this release.
+  - cell: E1
+    name: Breaking changes
+    note: Typed. Changes that can break a project's existing copy (renamed, moved or removed columns or tabs) and what to do about them. Read these before updating a project.
+  - cell: F1
+    name: Other notable
+    note: 'Typed. Anything else worth knowing: README, formatting, examples.'
+  - cell: G1
+    name: Released by
+    note: Typed. Who released it.
+  Sprint Rows (helper):
+  - cell: J1
+    name: Open (1/0)
+    note: 1 if the row has a task that isn't Done or Canceled. Feeds the 'Still open from S#' carry-over list on each sprint tab.

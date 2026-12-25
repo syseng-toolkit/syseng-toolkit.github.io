@@ -1,0 +1,339 @@
+# Made by tools/column_notes.py from the released template's header notes. Don't edit by hand.
+version: 1.0.1
+tabs:
+  Blank sprint:
+  - cell: B2
+    name: Goal
+    note: Typed. This sprint's goal, in one line.
+  - cell: B3
+    name: Sprint
+    note: Typed, dropdown. This tab's sprint. The tab's name must match it.
+  - cell: E3
+    name: Starts
+    note: Typed. First day of this sprint.
+  - cell: G3
+    name: Ends
+    note: Typed. Last day of this sprint. Any length works.
+  - cell: A5
+    name: Task (pick)
+    note: Typed, dropdown. Pick a task to put it in this sprint. New task? Add it on Tasks first.
+  - cell: B5
+    name: Open
+    note: Jumps to the task on Tasks. Red ⚠ = see Flag. Auto.
+  - cell: C5
+    name: Subsystem (auto)
+    note: From Tasks; change it there. Auto.
+  - cell: D5
+    name: Owner (auto)
+    note: From Tasks; change it there. Auto.
+  - cell: E5
+    name: Priority (auto)
+    note: From Tasks; change it there. Auto.
+  - cell: F5
+    name: Start (auto)
+    note: From Tasks; change it there. Auto.
+  - cell: G5
+    name: Due (auto)
+    note: From Tasks; change it there. Auto.
+  - cell: H5
+    name: Status
+    note: Typed, dropdown. Carries over from the last sprint; update it as work moves. Gray row = moved to a newer sprint, so change it there.
+  - cell: I5
+    name: Notes this sprint
+    note: Typed. What's left, why it slipped, who it's waiting on.
+  - cell: J5
+    name: Flag (auto)
+    note: The task's flag from Tasks, plus problems with this row. 'Marked … on Tasks' = Status Override is on. Auto.
+  - cell: K5
+    name: Next sprint (auto)
+    note: The newer sprint this task moved to. Update it there. Auto.
+  - cell: N5
+    name: ID
+    note: Open tasks from earlier sprints (first 20). Pick one in column A to carry it over. Auto.
+  - cell: O5
+    name: Task
+    note: From Tasks. Auto.
+  - cell: P5
+    name: Owner
+    note: From Tasks. Auto.
+  - cell: Q5
+    name: Last status
+    note: Its last status and sprint. Auto.
+  S2:
+  - cell: B2
+    name: Goal
+    note: Typed. This sprint's goal, in one line.
+  - cell: B3
+    name: Sprint
+    note: Typed, dropdown. This tab's sprint. The tab's name must match it.
+  - cell: E3
+    name: Starts
+    note: Typed. First day of this sprint. The example follows today's date.
+  - cell: G3
+    name: Ends
+    note: Typed. Last day of this sprint. Any length works. The example follows today's date.
+  - cell: A5
+    name: Task (pick)
+    note: Typed, dropdown. Pick a task to put it in this sprint. New task? Add it on Tasks first.
+  - cell: B5
+    name: Open
+    note: Jumps to the task on Tasks. Red ⚠ = see Flag. Auto.
+  - cell: C5
+    name: Subsystem (auto)
+    note: From Tasks; change it there. Auto.
+  - cell: D5
+    name: Owner (auto)
+    note: From Tasks; change it there. Auto.
+  - cell: E5
+    name: Priority (auto)
+    note: From Tasks; change it there. Auto.
+  - cell: F5
+    name: Start (auto)
+    note: From Tasks; change it there. Auto.
+  - cell: G5
+    name: Due (auto)
+    note: From Tasks; change it there. Auto.
+  - cell: H5
+    name: Status
+    note: Typed, dropdown. Carries over from the last sprint; update it as work moves. Gray row = moved to a newer sprint, so change it there.
+  - cell: I5
+    name: Notes this sprint
+    note: Typed. What's left, why it slipped, who it's waiting on.
+  - cell: J5
+    name: Flag (auto)
+    note: The task's flag from Tasks, plus problems with this row. 'Marked … on Tasks' = Status Override is on. Auto.
+  - cell: K5
+    name: Next sprint (auto)
+    note: The newer sprint this task moved to. Update it there. Auto.
+  - cell: N5
+    name: ID
+    note: Open tasks from earlier sprints (first 20). Pick one in column A to carry it over. Auto.
+  - cell: O5
+    name: Task
+    note: From Tasks. Auto.
+  - cell: P5
+    name: Owner
+    note: From Tasks. Auto.
+  - cell: Q5
+    name: Last status
+    note: Its last status and sprint. Auto.
+  S1:
+  - cell: B2
+    name: Goal
+    note: Typed. This sprint's goal, in one line.
+  - cell: B3
+    name: Sprint
+    note: Typed, dropdown. This tab's sprint. The tab's name must match it.
+  - cell: E3
+    name: Starts
+    note: Typed. First day of this sprint. The example follows today's date.
+  - cell: G3
+    name: Ends
+    note: Typed. Last day of this sprint. Any length works. The example follows today's date.
+  - cell: A5
+    name: Task (pick)
+    note: Typed, dropdown. Pick a task to put it in this sprint. New task? Add it on Tasks first.
+  - cell: B5
+    name: Open
+    note: Jumps to the task on Tasks. Red ⚠ = see Flag. Auto.
+  - cell: C5
+    name: Subsystem (auto)
+    note: From Tasks; change it there. Auto.
+  - cell: D5
+    name: Owner (auto)
+    note: From Tasks; change it there. Auto.
+  - cell: E5
+    name: Priority (auto)
+    note: From Tasks; change it there. Auto.
+  - cell: F5
+    name: Start (auto)
+    note: From Tasks; change it there. Auto.
+  - cell: G5
+    name: Due (auto)
+    note: From Tasks; change it there. Auto.
+  - cell: H5
+    name: Status
+    note: Typed, dropdown. Carries over from the last sprint; update it as work moves. Gray row = moved to a newer sprint, so change it there.
+  - cell: I5
+    name: Notes this sprint
+    note: Typed. What's left, why it slipped, who it's waiting on.
+  - cell: J5
+    name: Flag (auto)
+    note: The task's flag from Tasks, plus problems with this row. 'Marked … on Tasks' = Status Override is on. Auto.
+  - cell: K5
+    name: Next sprint (auto)
+    note: The newer sprint this task moved to. Update it there. Auto.
+  - cell: N5
+    name: ID
+    note: Open tasks from earlier sprints (first 20). Pick one in column A to carry it over. Auto.
+  - cell: O5
+    name: Task
+    note: From Tasks. Auto.
+  - cell: P5
+    name: Owner
+    note: From Tasks. Auto.
+  - cell: Q5
+    name: Last status
+    note: Its last status and sprint. Auto.
+  Tasks:
+  - cell: A1
+    name: ID
+    note: Typed. TSK-###, never reused. Red = the row is missing its formulas; add tasks at the bottom instead.
+  - cell: B1
+    name: Task Name
+    note: Typed. What gets done, verb first.
+  - cell: C1
+    name: Milestone
+    note: Typed, dropdown. The milestone this task works toward.
+    dropdown: true
+  - cell: D1
+    name: Subsystem
+    note: Typed, dropdown. Add names on Lists.
+    dropdown: true
+  - cell: E1
+    name: Owner
+    note: Typed, dropdown. One person. Add names on Lists.
+    dropdown: true
+  - cell: F1
+    name: Priority
+    note: Typed, dropdown. The number makes it sort highest first.
+    dropdown: true
+  - cell: G1
+    name: Sprints (auto)
+    note: Every sprint this task is on. Green = this week's sprint. Auto.
+  - cell: H1
+    name: Sprint Dates (auto)
+    note: First sprint's start to last sprint's end. Auto.
+  - cell: I1
+    name: Start
+    note: Typed. Planned start. Red = before a dependency is due.
+  - cell: J1
+    name: Due
+    note: Typed. Planned finish. Orange = overdue.
+  - cell: K1
+    name: Status (auto)
+    note: From the latest sprint tab, or Backlog if it's on none. Change it there or use Status Override. Auto.
+    dropdown: true
+  - cell: L1
+    name: Status Override
+    note: Typed, dropdown, optional. Sets the status from here and wins over the sprint tabs until you clear it.
+    dropdown: true
+  - cell: M1
+    name: Completed
+    note: Typed. Date it was finished (Ctrl + ; = today). Yellow = Done but no date. Orange = finished late.
+  - cell: N1
+    name: Flag (auto)
+    note: What needs attention, such as overdue or waiting on another task. Never changes Status. Auto.
+  - cell: O1
+    name: Description / Notes
+    note: Typed. What the task involves, links, and the REQ-### it serves.
+  - cell: P1
+    name: Definition of Done
+    note: Typed, required. How you'll know it's finished, such as a test passed.
+  - cell: Q1
+    name: Depends on
+    note: 'Typed. Task IDs this one waits on, separated by commas: TSK-002, TSK-004.'
+  - cell: R1
+    name: Deps Due (auto)
+    note: Latest due date of the tasks in Depends on. Auto.
+  Gantt (READ ONLY):
+  - cell: D2
+    name: Days per column
+    note: Typed. 1 = daily, 7 = weekly; any number works.
+  Milestones:
+  - cell: A1
+    name: ID
+    note: Typed. MS-##, never reused.
+  - cell: B1
+    name: Milestone
+    note: Typed. The checkpoint, such as a demo or design review.
+  - cell: C1
+    name: Target Date
+    note: Typed. When it should be reached. Orange = overdue.
+  - cell: D1
+    name: Status
+    note: Typed, dropdown. Set by hand.
+    dropdown: true
+  - cell: E1
+    name: Owner
+    note: Typed, dropdown. One person. Add names on Lists.
+    dropdown: true
+  - cell: F1
+    name: Notes
+    note: Typed. Anything else.
+  - cell: G1
+    name: Open Tasks (auto)
+    note: Tasks not Done or Canceled. Auto.
+  - cell: H1
+    name: Last Task Due (auto)
+    note: Latest due date of its tasks. Red = after Target Date. Auto.
+  Sprint Log:
+  - cell: A1
+    name: Sprint (auto)
+    note: One row per sprint tab. Auto.
+  - cell: B1
+    name: Start (auto)
+    note: From the sprint's tab. Auto.
+  - cell: C1
+    name: End (auto)
+    note: From the sprint's tab. Auto.
+  - cell: D1
+    name: Sprint Goal (auto)
+    note: From the sprint's tab. Auto.
+  - cell: E1
+    name: Done (auto)
+    note: Tasks marked Done. Auto.
+  - cell: F1
+    name: Still Open (auto)
+    note: Tasks not Done or Canceled. Auto.
+  - cell: G1
+    name: Carried Over (auto)
+    note: Unfinished tasks that moved to a later sprint. Auto.
+  - cell: H1
+    name: Retro Notes
+    note: Typed. What went well and what to change.
+  Lists:
+  - cell: F1
+    name: Sprint 1 start (auto, from S1's tab)
+    note: From S1's tab. Auto.
+  - cell: G1
+    name: Sprint start dates (auto, typed on each sprint tab)
+    note: From each sprint's tab. Auto.
+  - cell: H1
+    name: Sprint labels (auto)
+    note: For the dropdowns. Auto.
+  - cell: I1
+    name: Task status on Tasks (auto)
+    note: Backlog plus the task statuses. Auto.
+  - cell: J1
+    name: Current sprint (auto)
+    note: The sprint that covers today. Auto.
+  - cell: K1
+    name: Sprint end dates (auto, typed on each sprint tab)
+    note: From each sprint's tab. Auto.
+  Template History:
+  - cell: A1
+    name: Date
+    note: Typed. Release date.
+  - cell: B1
+    name: Version
+    note: Typed. The last row is the version your copy is on.
+  - cell: C1
+    name: New features
+    note: Typed. What's new.
+  - cell: D1
+    name: Bug fixes
+    note: Typed. Bugs fixed.
+  - cell: E1
+    name: Breaking changes
+    note: Typed. What can break an existing copy, and what to do. Read before updating.
+  - cell: F1
+    name: Other notable
+    note: Typed. Anything else worth knowing.
+  - cell: G1
+    name: Released by
+    note: Typed. Who released it.
+  Sprint Rows (helper):
+  - cell: J1
+    name: Open (1/0)
+    note: 1 if the row has a task that isn't Done or Canceled. Feeds the 'Still open from S#' carry-over list on each sprint tab.
